@@ -16,7 +16,7 @@ struct ProductRecord {
     char   type;         //Type of item
     char   category;     // FoodItem: 'F' = food, 'B' = beverage
     char   merchCat[20];    // Merchandise category, or FoodItem serving size
-    char   merchSize[12];    // Merch size 
+    char   merchSize[12];    // Merch size
 };
 
 class Product {
