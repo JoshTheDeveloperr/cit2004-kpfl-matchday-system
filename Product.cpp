@@ -101,14 +101,14 @@ name = n;
         }
         quantityInStock += quantity;
     }
- // Pure virtual methods: each kind of product describes itself
+ // virtual methods
     virtual string getType() const = 0;
     virtual string getDetails() const = 0;
 
     // Each subclass writes its own fixed-size file record
     virtual void toRecord(ProductRecord& record) const = 0;
 
-    // Common display; the type and details come from the subclass at run time
+    
    virtual void display() const {
     cout << "Code " << productCode << " | " << name
          << " | " << getType() << " | " << getDetails()
