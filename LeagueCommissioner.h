@@ -1,0 +1,63 @@
+#ifndef LEAGUECOMMISSIONER_H
+#define LEAGUECOMMISSIONER_H
+
+#include "Person.h"
+#include "FootballTeam.h"
+#include <iostream>
+
+using namespace std;
+
+class LeagueCommissioner : public Person {
+private:
+	string officeLocation;
+	int clearanceLevel;
+public:
+	LeagueCommissioner() : Person() {
+		officeLocation = "";
+		clearanceLevel = 0;
+	}
+
+	LeagueCommissioner(int id, string n, int a, string g, string office, int clearance) : Person(id, n, a, g) {
+		officeLocation = office;
+		clearanceLevel = clearance;
+	}
+
+	void display() override {
+		cout << "\nLeague Commissioner Information: ";
+		cout << "\nCommissioner ID: " << ID;
+		cout << "\nName: " << name;
+		cout << "\nAge: " << age;
+		cout << "\nGender: " << gender;
+		cout << "\nOffice Location: " << officeLocation;
+		cout << "\nClearance Level: " << clearanceLevel;
+	}
+
+	void approveTeamRegistration(FootballTeam& team) {
+		cout << "\n[Commissioner Action]: Reviewing registration for " << team.getTeamName() << ":";
+		if (team.getLeagueStatus() == "Suspended") {
+			cout << "\nApproval Denied: Team is currently suspended!";
+		}
+		else {
+			cout << "\nApproval Granted: " << team.getTeamName() << " is officially cleared for the league!";
+		}
+	}
+};
+
+static void searchTeam(FootballTeam teams[], int size, string searchName) {
+	bool found = false;
+	for (int i = 0; i < size; i++) {
+		//This converts depending on whether the user enters an ID number or a Team name
+		//therefore allowing the search feature to work whether a user enters '1001' or 'Barbican' for example
+		if (teams[i].getTeamName() == searchName || to_string(teams[i].getRegNumber()) == searchName) {
+			cout << "\nTeam Found!\n";
+			teams[i].display();
+			found = true;
+			break;
+		}
+	}
+	if (!found) {
+		cout << "Team '" << searchName << "' not found in records.\n";
+	}
+};
+
+#endif
