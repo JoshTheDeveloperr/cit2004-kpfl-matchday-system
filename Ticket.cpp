@@ -14,8 +14,8 @@ using namespace std;
 class Ticket {
 private:
     int ticketNumber;
-    Fixture* fixture;        
-    Spectator* spectator;    
+    Fixture* fixture;
+    Spectator* spectator;
     string category;
     double price;
 
@@ -31,10 +31,9 @@ public:
         return 1.0;
     }
 
-    
     static double priceFor(const string& cat, double stadiumPrice) {
         Validator::requireOneOf(cat, ticketCategories(), "Ticket category");
-        return TaxCalculator::roundMoney(stadiumPrice * categoryBaseRate(cat));
+        return TaxCalculator::money(stadiumPrice * categoryBaseRate(cat));
     }
 
     // Primary constructor

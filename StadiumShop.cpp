@@ -146,9 +146,9 @@ public:
         if (existingItem != nullptr) {
             totalWanted += existingItem->quantity;        // counts what's already in the cart
         }
-        if (totalWanted > product->getQuantityInStock()) {
+        if (totalWanted > product->getQtyInStock()) {
             throw InsufficientStockException(product->getName(), totalWanted,
-                                             product->getQuantityInStock());
+                                             product->getQtyInStock());
         }
 
         if (existingItem != nullptr) {

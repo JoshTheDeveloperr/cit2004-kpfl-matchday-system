@@ -7,11 +7,10 @@ using namespace std;
 
 class FoodItem : public Product {
 private:
-    char category;          
+    char category;
     string servingSize;
 
 public:
-   
     FoodItem(int code, string n, double p, int quantity, char cat, string serving)
         : Product(code, n, p, quantity), category('F'), servingSize("") {
         setCategory(cat);
@@ -23,7 +22,7 @@ public:
 
     void setCategory(char cat) {
         cat = toupper(cat);                                 // accepts 'b' as well as 'B'
-        if (cat != 'F' || cat != 'B') {
+        if (cat != 'F' && cat != 'B') {
             throw InvalidDataException("Category must be F (food) or B (beverage).");
         }
         category = cat;
@@ -37,7 +36,6 @@ public:
         servingSize = serving;
     }
 
-    
     string getType() const override {
         if (category == 'B') {
             return "Beverage";
@@ -48,9 +46,9 @@ public:
     string getDetails() const override { return "Serving: " + servingSize; }
 
     void toRecord(ProductRecord& record) const override {
-        fillRecord(record);
+        fillRecords(record);
         record.type = 'F';
-        copyText(record.text1, servingSize, sizeof(record.text1));
+        copyText(record.merchCat, servingSize, sizeof(record.merchCat));
         record.category = category;
     }
 };
