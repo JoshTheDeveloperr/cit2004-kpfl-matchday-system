@@ -69,6 +69,7 @@ public:
 
     const vector<Product*>& getInventory() const { return inventory; }
     const vector<SalesRecord>& getSales() const { return sales; }
+    const vector<CustCart>& getCart() const { return cart; }
 
     // Empties the sales history and restarts receipt numbering
     void clearSales() {
