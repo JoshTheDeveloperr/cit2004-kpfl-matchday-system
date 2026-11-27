@@ -8,6 +8,7 @@
 #include "Validator.h"
 using namespace std;
 
+//Stores the products to the file 
 struct ProductRecord {
     int    code;
     char   name[50];
@@ -26,6 +27,7 @@ private:
     double price;
     int qtyInStock;
 
+    //This 
 protected:
     static void copyText(char* destination, const string& source, size_t size) {
         strncpy(destination, source.c_str(), size - 1);
