@@ -14,10 +14,11 @@ struct ProductRecord {
     char   name[50];
     double price;
     int    stock;
-    char   type;           // 'M' = Merchandise, 'F' = FoodItem
-    char   category;       // FoodItem: 'F' = food, 'B' = beverage
-    char   merchCat[20];   // Merchandise category, or FoodItem serving size
+    char   type;           //  Merchandise or FoodItem
+    char   category;       // food Catergory food or beverage 
+    char   merchCat[20];   // Merchandise category 
     char   merchSize[12];  // Merchandise size
+    char foodServing[20]; //Food item serving  size 
 };
 
 class Product {
@@ -27,13 +28,14 @@ private:
     double price;
     int qtyInStock;
 
-    //This 
+  
 protected:
+// Copies text from a string into a fixed-size character array
     static void copyText(char* destination, const string& source, size_t size) {
         strncpy(destination, source.c_str(), size - 1);
         destination[size - 1] = '\0';
     }
-
+// Allows subclasses to add their own information to ProductRecord 
     void fillRecords(ProductRecord& record) const {
         memset(&record, 0, sizeof(ProductRecord));
         record.code = productCode;
@@ -43,8 +45,9 @@ protected:
     }
 
 public:
+// Maximum number of products allowed in the system.
     static const int MAX_PRODUCTS = 100;
-
+ // Constructor initializes the product using the setters so that the constructors are validated 
     Product(int code, string n, double p, int quantity)
         : productCode(1), name(""), price(1.0), qtyInStock(0) {
         setProductCode(code);
@@ -52,13 +55,16 @@ public:
         setPrice(p);
         setQtyInStock(quantity);
     }
+    // Allows destruction of derived objects
     virtual ~Product() {}
 
+// Getter methods
     int getProductCode() const { return productCode; }
     string getName() const { return name; }
     double getPrice() const { return price; }
     int getQtyInStock() const { return qtyInStock; }
 
+    //Setter methods with validation 
     void setProductCode(int code) {
         if (code < 1 || code > MAX_PRODUCTS) {
             throw InvalidDataException("Product code must be between 1 and " + to_string(MAX_PRODUCTS) + ".");
@@ -87,18 +93,19 @@ public:
         }
         qtyInStock = quantity;
     }
-
+// Reduces the stock when a customer purchases a product
     void reduceStock(int quantity) {
         if (quantity <= 0) {
             throw NegativeValueException("quantity must be at least 1 (entered " +
                                          to_string(quantity) + ").");
         }
+          // Prevents customers from purchasing more items than are available
         if (quantity > qtyInStock) {
             throw InsufficientStockException(name, quantity, qtyInStock);
         }
         qtyInStock -= quantity;
     }
-
+// Increases the stock when new products are added
     void addStock(int quantity) {
         if (quantity <= 0) {
             throw NegativeValueException("restock quantity must be at least 1 (entered " +
@@ -108,12 +115,16 @@ public:
     }
 
     // virtual methods
+    // Returns the product type
     virtual string getType() const = 0;
+
+     // Returns additional product information
     virtual string getDetails() const = 0;
 
-    // Each subclass writes its own fixed-size file record
+  // Converts the product into a fixed-size record to be stored in the file 
     virtual void toRecord(ProductRecord& record) const = 0;
-
+    
+ // Displays the  product information.
     virtual void display() const {
         cout << "Code " << productCode << " | " << name
              << " | " << getType() << " | " << getDetails()
