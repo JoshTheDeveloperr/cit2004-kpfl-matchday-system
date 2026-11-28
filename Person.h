@@ -22,7 +22,7 @@ public:
 		gender = ' ';
 	}
 
-	Person(int id, string n, int a, string g) {
+	Person(int id, string n, int a, char g) {
 		ID = id;
 		name = n;
 		age = a;
@@ -44,6 +44,10 @@ public:
 	}
 
 	int getID() const {
+		return ID;
+	}
+
+	int getIdNumber() const {
 		return ID;
 	}
 

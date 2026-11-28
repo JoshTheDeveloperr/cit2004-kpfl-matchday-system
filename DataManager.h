@@ -187,7 +187,7 @@ private:
         if (outFile.fail()) {
             throw runtime_error("cannot open " + salesFile + " for writing");
         }
-        vector<SaleRecord> sales = league.getShop().getSales();
+        vector<SalesRecord> sales = league.getShop().getSales();
         int count = sales.size();
         outFile << fixed << setprecision(2); // money is to 2 decimal places
         for (int i = 0; i < count; i++) {
@@ -212,18 +212,18 @@ private:
         blank.type = ' ';
         blank.price = 0.0;
         blank.stock = 0;
-        blank.beverage = false;
+        blank.category = ' ';
         // i blank out the char arrays too
-        for (int i = 0; i < 40; i++) {
+        for (int i = 0; i < 50; i++) {
             blank.name[i] = '\0';
         }
         for (int i = 0; i < 20; i++) {
-            blank.text1[i] = '\0';
+            blank.merchCat[i] = '\0';
         }
         for (int i = 0; i < 12; i++) {
-            blank.text2[i] = '\0';
+            blank.merchSize[i] = '\0';
         }
-        for (int slot = 1; slot <= Product::maxProducts(); slot++) {
+        for (int slot = 1; slot <= Product::MAX_PRODUCTS; slot++) {
             raFile.seekp((slot - 1) * sizeof(ProductRecord));
             raFile.write(reinterpret_cast<const char*>(&blank), sizeof(ProductRecord));
         }
@@ -249,7 +249,7 @@ private:
         }
 
         int loaded = 0;
-        for (int slot = 1; slot <= Product::maxProducts(); slot++) {
+        for (int slot = 1; slot <= Product::MAX_PRODUCTS; slot++) {
             ProductRecord record;
             raFile.seekg((slot - 1) * sizeof(ProductRecord));
             raFile.read(reinterpret_cast<char*>(&record), sizeof(ProductRecord));
@@ -263,10 +263,10 @@ private:
             try {
                 // the type letter tells us which kind of product to make
                 if (record.type == 'M') {
-                    league.getShop().addProduct(new Merchandise(record.code, record.name, record.price, record.stock, record.text1, record.text2));
+                    league.getShop().addProduct(new Merchandise(record.code, record.name, record.price, record.stock, record.merchCat, record.merchSize));
                     loaded++;
                 } else if (record.type == 'F') {
-                    league.getShop().addProduct(new FoodItem(record.code, record.name, record.price, record.stock, record.beverage, record.text1));
+                    league.getShop().addProduct(new FoodItem(record.code, record.name, record.price, record.stock, record.category, record.foodServing));
                     loaded++;
                 } else {
                     throw runtime_error("unknown product type");
@@ -302,8 +302,8 @@ public:
     // It jumps right to that product's slot without reading the others.
     // then returns false if that slot is empty
     bool retrieveProductRecord(int code, ProductRecord& record) {
-        if (code < 1 || code > Product::maxProducts()) {
-            throw InvalidDataException("Product code must be between 1 and " + to_string(Product::maxProducts()) + ".");
+        if (code < 1 || code > Product::MAX_PRODUCTS) {
+            throw InvalidDataException("Product code must be between 1 and " + to_string(Product::MAX_PRODUCTS) + ".");
         }
         ifstream raFile(productsFile.c_str(), ios::in | ios::binary);
         if (!raFile) {
@@ -358,8 +358,8 @@ public:
             if (line != "") {
                 try {
                     f = splitLine(line);
-                    checkFieldCount(f.size(), 5);
-                    league.setCommissioner(LeagueCommissioner(stoi(f[0]), f[1], stoi(f[2]), f[3][0], stoi(f[4])));
+                    checkFieldCount(f.size(), 6);
+                    league.setCommissioner(LeagueCommissioner(stoi(f[0]), f[1], stoi(f[2]), f[3][0], f[4], stoi(f[5])));
                 } catch (exception& e) {
                     warn(commissionerFile, 1, e.what());
                 }
@@ -605,7 +605,7 @@ public:
             try {
                 f = splitLine(line);
                 checkFieldCount(f.size(), 7);
-                SaleRecord sale;
+                SalesRecord sale;
                 sale.receiptNumber = stoi(f[0]);
                 sale.itemsSold = stoi(f[1]);
                 sale.subtotal = stod(f[2]);

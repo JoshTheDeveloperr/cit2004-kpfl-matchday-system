@@ -29,7 +29,7 @@ public:
     // Primary constructor: adhering to the project requirements, that match scores and quantites can not be negative, this constructor will throw an exception if the values are negative.
     MatchResult(int home, int away, int crowd) {
 
-        if (home < 0 && away < 0) { // this check ensures that the match scores are not negative or it willl throw an exception
+        if (home < 0 || away < 0) { // this check ensures that the match scores are not negative or it willl throw an exception
             throw NegativeValueException("Match scores cannot be negative.");
         }
         else {
@@ -46,15 +46,15 @@ public:
     }
 
     // Accessors
-    int getHomeGoals() 
+    int getHomeGoals() const
     { 
         return homeGoals; 
     }
-    int getAwayGoals() 
+    int getAwayGoals() const
     { 
         return awayGoals; 
     }
-    int getAttendance() 
+    int getAttendance() const
     { 
         return attendance; 
     }
@@ -62,7 +62,7 @@ public:
     // Updates the scores after checking that neither is negative.
     //This is a method that sets the scores of the match, it takes in two parameters, home and away, which represent the scores of the home and away teams respectively. It checks if either score is negative, and if so, throws a NegativeValueException with a message indicating that match scores cannot be negative. If both scores are valid (non-negative), it updates the homeGoals and awayGoals member variables with the provided values.
     void setScores(int home, int away) {
-        if (home < 0 && away < 0) {
+        if (home < 0 || away < 0) {
             throw NegativeValueException("Match scores cannot be negative (entered home " +
                                          to_string(home) + ", away " + to_string(away) + ").");
         }
@@ -83,7 +83,7 @@ public:
 
     // Returns result of the match as a string: "Home Win", "Away Win", or "Draw"
     //This is a method that determines the outcome of the match based on the scores of the home and away teams. It compares the homeGoals and awayGoals member variables to determine the result. If the home team has more goals than the away team, it returns "Home Win". If the away team has more goals than the home team, it returns "Away Win". If both teams have the same number of goals, it returns "Draw".
-    String getOutcome() {
+    string getOutcome() const {
         if (homeGoals > awayGoals) {
             return "Home Win";
         }
@@ -96,7 +96,7 @@ public:
     }
 
     // Returns a description of the match, including the winner or draw.
-    string describe( string& homeName,  string& awayName)  {
+    string describe(const string& homeName, const string& awayName) const {
         string result = homeName + " " + to_string(homeGoals) + "-" +
                       to_string(awayGoals) + " " + awayName; //This line constructs a string that describes the match by concatenating the home team name, home team goals, away team goals, and away team name. It uses the to_string function to convert the integer values of homeGoals and awayGoals to strings for concatenation.
 

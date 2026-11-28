@@ -9,6 +9,7 @@
 #include <vector> // To store data within an array without any manual modifications.
 
 #include "FootballTeam.h"
+#include "Validator.h"
 #include "Stadium.h"
 #include "MatchOfficial.h"
 #include "MatchResult.h"

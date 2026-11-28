@@ -17,12 +17,20 @@ public:
 		clearanceLevel = 0;
 	}
 
-	LeagueCommissioner(int id, string n, int a, string g, string office, int clearance) : Person(id, n, a, g) {
+	LeagueCommissioner(int id, string n, int a, char g, string office, int clearance) : Person(id, n, a, g) {
 		officeLocation = office;
 		clearanceLevel = clearance;
 	}
 
-	void display() override {
+	string getRole() const override {
+		return "League Commissioner";
+	}
+
+	string toRecord() const override {
+		return baseRecord() + "|" + officeLocation + "|" + to_string(clearanceLevel);
+	}
+
+	void display() const override {
 		cout << "\nLeague Commissioner Information: ";
 		cout << "\nCommissioner ID: " << ID;
 		cout << "\nName: " << name;

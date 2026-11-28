@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "FootballTeam.h"
+#include "Validator.h"
 #include "Exceptions.h"
 
 using namespace std;

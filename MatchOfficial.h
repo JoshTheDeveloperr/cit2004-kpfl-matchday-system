@@ -9,6 +9,7 @@
 
 #include "Person.h"
 #include "Exceptions.h"
+#include "Validator.h"
 
 using namespace std;
 
@@ -85,6 +86,24 @@ public:
     void setAvailable(bool a)
     {
         available = a;
+    }
+
+    //Overridden methods from Person
+    string getRole() const override
+    {
+        return "Match Official";
+    }
+
+    void display() const override
+    {
+        displayBasic();
+        cout << " | " << officiatingRole << " | " << rank << " | "
+             << (available ? "Available" : "Unavailable") << endl;
+    }
+
+    string toRecord() const override
+    {
+        return baseRecord() + "|" + officiatingRole + "|" + rank + "|" + (available ? "1" : "0");
     }
 };
 

@@ -12,6 +12,14 @@ public:
         return round(amount * 100.0) / 100.0;
     }
 
+    static double roundMoney(double amount) {
+        return money(amount);
+    }
+
+    static bool paymentCovers(double payment, double total) {
+        return money(payment) >= money(total);
+    }
+
     // Prices already include GCT so the tax is subtracted from the total to show the GCT
     static void calculateBill(double priceTotal, double& subtotal, double& gct, double& total) {
         total = money(priceTotal);
