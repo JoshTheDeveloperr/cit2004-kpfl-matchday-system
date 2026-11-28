@@ -1,11 +1,3 @@
-// Exceptions.h
-// Custom exceptions for the KPFL Match-Day Management System.
-// Every business-rule violation has its own exception class. All of them
-// inherit from LeagueException, which inherits from runtime_error. One catch block for LeagueException
-// therefore handles every rule violation, while each class still names the
-// exact rule that was broken.
-// Coordinated by: Yoanna Johnson
-
 #ifndef EXCEPTIONS_H
 #define EXCEPTIONS_H
 
