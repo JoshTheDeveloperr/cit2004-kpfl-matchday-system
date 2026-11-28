@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <string>
 #include <vector>
+#include <stdexcept>
 #include "FootballLeague.h"
 #include "DataManager.h"
 #include "ReportGenerator.h"
