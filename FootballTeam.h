@@ -35,20 +35,37 @@ public:
 	int getRegNumber() const { 
 		return registrationNumber; 
 	}
-	string getTeamName() {
+
+	int getRegistrationNumber() const { 
+		return registrationNumber; 
+	}
+
+	string getTeamName() const {
 		return TeamName;
 	}
+
+	string getName() const {
+		return TeamName;
+	}
+
 	string getParish() const { 
 		return Parish; 
 	}
+
 	int getSquadSize() const { 
 		return squadSize; 
 	}
-	string getLeagueStatus() {
+
+	string getLeagueStatus() const {
 		return leagueStatus;
 	}
+
 	int getPoints() const {
 		return points;
+	}
+
+void recordMatch(int matchPoints) {
+		points += matchPoints;
 	}
 
 	void display() const {
