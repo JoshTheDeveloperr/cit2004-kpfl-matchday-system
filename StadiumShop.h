@@ -132,6 +132,9 @@ public:
 
     // Transactions 
 
+    // Starts a new transaction by clearing any leftover items in the cart
+    void startTransaction() { cart.clear(); }
+
      // Cancels the transaction by clearing out all items 
     void cancelTransaction() { cart.clear(); }
 
@@ -184,7 +187,7 @@ void clearInventory() {
     }
 
 
-    double checkout(double payment) {
+    double checkout(double payment, bool showReceipt = true) {
         if (cart.empty()) {
             throw InvalidDataException("The basket is empty.");
         }
@@ -216,7 +219,9 @@ void clearInventory() {
         //Adds the completed sale to the record 
         sales.push_back(sale);
         //Prints receipt for customer 
-        printReceipt(sale);
+        if (showReceipt) {
+            printReceipt(sale);
+        }
         //Clears cart after sale 
         cart.clear();
         return sale.change;
@@ -228,6 +233,11 @@ void clearInventory() {
         if (sale.receiptNumber >= nextReceiptNumber) {
             nextReceiptNumber = sale.receiptNumber + 1;
         }
+    }
+
+    // Alias used by DataManager when loading saved sales
+    void restoreSale(const SalesRecord& sale) {
+        stadiumSales(sale);
     }
 
     static string moneyText(double amount) {

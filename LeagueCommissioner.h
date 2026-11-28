@@ -22,6 +22,27 @@ public:
 		clearanceLevel = clearance;
 	}
 
+	// Short constructor: no office location
+	LeagueCommissioner(int id, string n, int a, char g, int clearance) : Person(id, n, a, g) {
+		officeLocation = "";
+		clearanceLevel = clearance;
+	}
+
+	// Gender given as text
+	LeagueCommissioner(int id, string n, int a, string g, string office, int clearance) : Person(id, n, a, g) {
+		officeLocation = office;
+		clearanceLevel = clearance;
+	}
+
+	// Approving a team makes it Active so it can be put in fixtures
+	void approveTeam(FootballTeam& team) {
+		team.setLeagueStatus("Active");
+	}
+
+	void suspendTeam(FootballTeam& team) {
+		team.setLeagueStatus("Suspended");
+	}
+
 	string getRole() const override {
 		return "League Commissioner";
 	}

@@ -29,6 +29,14 @@ public:
 		gender = g;
 	}
 
+	// Same as above but gender is given as text (uses the first letter)
+	Person(int id, string n, int a, string g) {
+		ID = id;
+		name = n;
+		age = a;
+		gender = g.empty() ? ' ' : g[0];
+	}
+
 	virtual ~Person() {}
 
 	virtual void display() const = 0;

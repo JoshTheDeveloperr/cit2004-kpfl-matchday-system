@@ -43,6 +43,11 @@ public:
         amountSpent = amount;
     }
 
+    // Puts the saved totals back when loading from file
+    void restoreTotals(int tickets, double amount) {
+        ticketTotals(tickets, amount);
+    }
+
     // Overridden methods
     string getRole() const override { return "Spectator"; }
 

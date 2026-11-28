@@ -152,7 +152,7 @@ public:
     // Report 4 - this adds up all the shop sales and then lists any products that are low in stock
     static void shopSales(FootballLeague& league) {
         heading("Stadium shop sales summary");
-        vector<SaleRecord> sales = league.getShop().getSales();
+        vector<SalesRecord> sales = league.getShop().getSales();
         int numSales = sales.size();
 
         int items = 0;
@@ -179,7 +179,7 @@ public:
         int numProducts = inventory.size();
         bool foundLowStock = false;
         for (int i = 0; i < numProducts; i++) {
-            if (inventory[i]->getQuantityInStock() <= 10) {
+            if (inventory[i]->getQtyInStock() <= 10) {
                 cout << "  ";
                 inventory[i]->display();
                 foundLowStock = true;
