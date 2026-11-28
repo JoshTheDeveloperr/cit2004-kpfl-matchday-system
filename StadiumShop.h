@@ -162,7 +162,14 @@ public:
             cart.push_back({product, quantity});          // if its a new item it adds it to the cart
         }
     }
-
+// Removes every product from the inventory and frees its memory
+void clearInventory() {
+    cart.clear();   // the cart holds pointers to these products, so it is emptied first
+    for (Product* product : inventory) {
+        delete product;
+    }
+    inventory.clear();
+}
     // Calculates the total of all products in the shopping cart
     double getCartPriceTotal() const {
         double sum = 0.0;

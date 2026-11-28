@@ -8,6 +8,7 @@
 #include "Fixture.h"
 #include "Spectator.h"
 #include "TaxCalculator.h"
+#include "Validator.h"
 using namespace std;
 
 class Ticket {
