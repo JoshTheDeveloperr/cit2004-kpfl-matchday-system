@@ -153,14 +153,14 @@ public:
         StadiumShop& shop = league.getShop();
         shop.addProduct(new Merchandise(1, "KPFL Home Jersey", 6500.00, 25, "Jersey", "L"));
         shop.addProduct(new Merchandise(2, "KPFL Away Jersey", 6500.00, 8, "Jersey", "M"));
-        shop.addProduct(new Merchandise(3, "Team Flag", 1200.00, 40, "Flag", "One Size"));
-        shop.addProduct(new Merchandise(4, "Supporters Scarf", 1800.00, 30, "Scarf", "One Size"));
-        shop.addProduct(new Merchandise(5, "KPFL Cap", 2300.00, 15, "Cap", "One Size"));
-        shop.addProduct(new FoodItem(10, "Beef Patty", 450.00, 100, false, "1 patty"));
-        shop.addProduct(new FoodItem(11, "Jerk Chicken Box", 1500.00, 50, false, "1 box"));
-        shop.addProduct(new FoodItem(12, "Bottled Water", 200.00, 120, true, "500 ml"));
-        shop.addProduct(new FoodItem(13, "Fruit Punch", 350.00, 80, true, "330 ml"));
-        shop.addProduct(new FoodItem(14, "Coconut Water", 400.00, 6, true, "350 ml"));
+        shop.addProduct(new Merchandise(3, "Team Flag", 1200.00, 40, "Flag", "L"));
+        shop.addProduct(new Merchandise(4, "Supporters Scarf", 1800.00, 30, "Other", "M"));
+        shop.addProduct(new Merchandise(5, "KPFL Cap", 2300.00, 15, "Cap", "M"));
+        shop.addProduct(new FoodItem(10, "Beef Patty", 450.00, 100, 'F', "1 patty"));
+        shop.addProduct(new FoodItem(11, "Jerk Chicken Box", 1500.00, 50, 'F', "1 box"));
+        shop.addProduct(new FoodItem(12, "Bottled Water", 200.00, 120, 'B', "500 ml"));
+        shop.addProduct(new FoodItem(13, "Fruit Punch", 350.00, 80, 'B', "330 ml"));
+        shop.addProduct(new FoodItem(14, "Coconut Water", 400.00, 6, 'B', "350 ml"));
 
         // one sale already done: 2 patties and a water lol, paid with $1500
         shop.startTransaction();

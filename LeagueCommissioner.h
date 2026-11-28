@@ -3,6 +3,7 @@
 
 #include "Person.h"
 #include "FootballTeam.h"
+#include "Fixture.h"
 #include <iostream>
 
 using namespace std;
@@ -59,6 +60,32 @@ public:
 		cout << "\nGender: " << gender;
 		cout << "\nOffice Location: " << officeLocation;
 		cout << "\nClearance Level: " << clearanceLevel;
+	}
+
+	
+	bool inspectFixture(const Fixture& fixture) const {
+		bool ready = true;
+		cout << "Inspection of fixture " << fixture.getFixtureId() << " by Commissioner "
+			 << getName() << ":" << endl;
+		bool teamsOk = fixture.getHomeTeam()->isEligibleForFixtures() &&
+					   fixture.getAwayTeam()->isEligibleForFixtures();
+		cout << "  Both teams eligible: " << (teamsOk ? "PASS" : "ATTENTION") << endl;
+		ready = ready && teamsOk;
+		bool fieldOk = fixture.getStadium()->isPlayable();
+		cout << "  Field condition (" << fixture.getStadium()->getFieldCondition()
+			 << ") is playable: " << (fieldOk ? "PASS" : "ATTENTION") << endl;
+		ready = ready && fieldOk;
+		bool hasReferee = false;
+		const vector<MatchOfficial*>& officials = fixture.getOfficials();
+		for (size_t i = 0; i < officials.size(); i++) {
+			if (officials[i]->getOfficiatingRole() == "Referee") {
+				hasReferee = true;
+			}
+		}
+		cout << "  A referee is assigned: " << (hasReferee ? "PASS" : "ATTENTION") << endl;
+		ready = ready && hasReferee;
+		cout << "  Result: " << (ready ? "READY TO PLAY" : "NOT READY") << endl;
+		return ready;
 	}
 
 	void approveTeamRegistration(FootballTeam& team) {
