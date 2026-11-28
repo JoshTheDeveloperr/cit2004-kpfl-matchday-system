@@ -3,9 +3,15 @@
 
 #include <iostream>
 #include <iomanip>
+#include <fstream>
 #include <string>
 #include <vector>
 #include <stdexcept>
+#include "Person.h"
+#include "Player.h"
+#include "Coach.h"
+#include "FootballTeam.H"
+#include "LeagueCommissioner.h"
 #include "FootballLeague.h"
 #include "DataManager.h"
 #include "ReportGenerator.h"
@@ -17,7 +23,8 @@ using namespace std;
 
 class LeagueMenu {
 private:
-    FootballLeague& league;   
+    FootballLeague& league;
+    DataManager& data;
 
     static void showError(const string& message) {
         cout << "*** " << message << endl;
@@ -492,3 +499,36 @@ void runTransaction() {
         }
     }
 }
+public:
+    LeagueMenu(FootballLeague& l, DataManager& d) : league(l), data(d) {}
+
+    void run() {
+        while (true) {
+            title("Kingston Premier Football League - Main Menu");
+            cout << "1. Ticket sales" << endl
+                 << "2. Stadium shop" << endl
+                 << "3. Squad and personnel menu" << endl
+                 << "0. Exit" << endl;
+            int choice = InputHelper::readMenuChoice(0, 3);
+            if (choice == 0) {
+                cout << "Exiting system. Goodbye!" << endl;
+                return;
+            }
+            try {
+                if (choice == 1) {
+                    ticketMenu();
+                } else if (choice == 2) {
+                    shopMenu();
+                } else if (choice == 3) {
+                    squadMenu();
+                }
+            } catch (const LeagueException& e) {
+                showError(e.what());
+            } catch (const exception& e) {
+                showError(e.what());
+            }
+        }
+    }
+};
+
+#endif
