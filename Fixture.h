@@ -10,7 +10,7 @@
 #include "FootballTeam.h"
 #include "Stadium.h"
 #include "MatchOfficial.h"
-#include "MatchResult.h"
+#include "MatchResults.h"
 #include "Exceptions.h"
 
 using namespace std;
