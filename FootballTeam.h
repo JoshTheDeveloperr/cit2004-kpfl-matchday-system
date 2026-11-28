@@ -3,8 +3,12 @@
 
 #include <string>
 #include <iostream>
+#include <vector>
+#include <algorithm>
 
 using namespace std;
+
+class Player;
 
 class FootballTeam {
 private:
@@ -14,7 +18,14 @@ private:
 	int squadSize;
 	string leagueStatus;
 	int points;
+	vector<Player*> players;
 public:
+	static vector<string> validParishes() {
+		return { "Kingston", "St. Andrew", "St. Catherine", "Clarendon", "Manchester", 
+		         "St. Elizabeth", "Westmoreland", "Hanover", "St. James", "Trelawny", 
+		         "St. Ann", "St. Mary", "Portland", "St. Thomas" };
+	}
+
 	FootballTeam() {
 		registrationNumber = 0;
 		TeamName = "";
@@ -23,6 +34,16 @@ public:
 		leagueStatus = "";
 		points = 0;
 	}
+	FootballTeam(int regNo, string n, string par, int squad) {
+		registrationNumber = regNo;
+		TeamName = n;
+		Parish = par;
+		squadSize = squad;
+		leagueStatus = "Active";
+		points = 0;
+	}
+
+	//overloaded constructor
 	FootballTeam(int regNo, string n, string par, int squad, string status) {
 		registrationNumber = regNo;
 		TeamName = n;
@@ -64,9 +85,29 @@ public:
 		return points;
 	}
 
-void recordMatch(int matchPoints) {
-		points += matchPoints;
+	void setName(string n) {
+		TeamName = n;
 	}
+
+	void setParish(string p) {
+		Parish = p;
+	}
+
+	void setSquadSize(int s) {
+		squadSize = s;
+	}
+
+void recordMatch(int goalsFor, int goalsAgainst) {
+		if (goalsFor > goalsAgainst) {
+			points += 3; // Win
+		} else if (goalsFor == goalsAgainst) {
+			points += 1; // Draw
+		}
+		// Loss adds 0 points
+	}
+
+	bool isJerseyTaken(int jerseyNumber) const;
+	bool addPlayer(Player* player);
 
 	void display() const {
 		cout << "\nTeam: " << TeamName;
