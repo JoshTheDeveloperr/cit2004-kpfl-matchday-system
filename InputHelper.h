@@ -41,9 +41,9 @@ public:
                     return value;
                 }
             } catch (invalid_argument&) {
-                // not a number: fall through to the message
+                // not a number
             } catch (out_of_range&) {
-                // too large for an int: fall through to the message
+                // too large for an int
             }
             cout << "Please enter a whole number." << endl;
         }
