@@ -28,6 +28,11 @@ private:
 
 public:
 
+    //Returns the list of allowed field conditions.
+    static vector<string> validConditions() {
+        return { "Excellent", "Good", "Fair", "Unplayable" };
+    }
+
     // The Primary constructor to define the parameters of the Stadium itself.
     Stadium(int id, string n, string loc, int capacity, string condition, double price) : stadiumId(0), name(""), location(""), seatingCapacity(1), fieldCondition("Good"),
         ticketPrice(0.0), currentHomeTeam(nullptr), currentAwayTeam(nullptr)

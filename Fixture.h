@@ -3,6 +3,7 @@
 #ifndef FIXTURE_H
 #define FIXTURE_H
 
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <vector> // To store data within an array without any manual modifications.
@@ -10,7 +11,7 @@
 #include "FootballTeam.h"
 #include "Stadium.h"
 #include "MatchOfficial.h"
-#include "MatchResults.h"
+#include "MatchResult.h"
 #include "Exceptions.h"
 
 using namespace std;
