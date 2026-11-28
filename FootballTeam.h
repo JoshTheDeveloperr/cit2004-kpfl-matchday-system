@@ -70,7 +70,7 @@ void recordMatch(int matchPoints) {
 
 	void display() const {
 		cout << "\nTeam: " << TeamName;
-		cout << "\nTeam Registration: ";
+		cout << "\nTeam Registration: " << registrationNumber;
 		cout << "\nParish: " << Parish;
 		cout << "\nStatus: " << leagueStatus;
 		cout << "\nPoints: " << points;
