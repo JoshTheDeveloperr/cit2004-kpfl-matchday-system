@@ -3,6 +3,7 @@
 #ifndef FIXTURE_H
 #define FIXTURE_H
 
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <vector> // To store data within an array without any manual modifications.
@@ -11,6 +12,7 @@
 #include "Stadium.h"
 #include "MatchOfficial.h"
 #include "MatchResult.h"
+#include "Exceptions.h"
 
 using namespace std;
 
@@ -31,6 +33,12 @@ private:
     int ticketsSold;
 
 public:
+
+    //Setting the maximum number of officials.
+    static int maxOfficials()
+    {
+        return 4;
+    }
 
     // The Primary Constructor for the Fixture class, which initializes the fixture with the provided parameters to define the business/fixture rules.
     Fixture(int id, FootballTeam* home, FootballTeam* away, Stadium* venue, string d, string t): fixtureId(id), homeTeam(home), awayTeam(away), stadium(venue),

@@ -8,7 +8,7 @@
 #include <vector> // To store data within an array without any manual modifications.
 
 #include "Person.h"
-#include "Fixture.h"
+#include "Exceptions.h"
 
 using namespace std;
 
@@ -85,26 +85,6 @@ public:
     void setAvailable(bool a)
     {
         available = a;
-    }
-
-    //These overriden methods replace the versions in Person so that an official behaves as a Match Official.
-    string getRole() const override
-    {
-        return "Match Official";
-    }
-
-    void display() const override
-    {
-        displayBasic();
-        cout << " | " << officiatingRole << " | " << rank << " rank | "
-            << (available ? "Available" : "Unavailable") << endl;
-    }
-
-    // Converts the official into one line of text for saving to a file.
-    string toRecord() const override
-    {
-        return baseRecord() + "|" + officiatingRole + "|" + rank + "|" +
-            (available ? "1" : "0");
     }
 };
 
