@@ -13,7 +13,7 @@ protected:
 	int ID;
 	string name;
 	int age;
-	string gender;
+	char gender;
 public:
 	Person() {
 		ID = 0;
@@ -28,12 +28,26 @@ public:
 		age = a;
 		gender = g;
 	}
-	//abstract function
-	virtual void display() = 0;
+
+	virtual ~Person() {}
+
+
+	virtual void display() const = 0;
+	virtual string getRole() const = 0;
+	virtual string toRecord() const = 0;
+
+	void displayBasic() const {
+		cout << ID << " | " << name << " | " << age << " | " << gender;
+	}
+
+	string baseRecord() const {
+		return to_string(ID) + "|" + name + "|" + to_string(age) + "|" + string(1, gender);
+	}
 
 	int getID() const {
 		return ID;
 	}
+
 	string getName() const {
 		return name;
 	}
@@ -42,9 +56,10 @@ public:
 		return age;
 	}
 
-	string getGender() const {
+	char getGender() const {
 		return gender;
 	}
 };
 
+#endif
 #endif
