@@ -19,7 +19,7 @@ public:
 		ID = 0;
 		name = "";
 		age = 0;
-		gender = "";
+		gender = ' ';
 	}
 
 	Person(int id, string n, int a, string g) {
@@ -30,7 +30,6 @@ public:
 	}
 
 	virtual ~Person() {}
-
 
 	virtual void display() const = 0;
 	virtual string getRole() const = 0;
@@ -61,5 +60,4 @@ public:
 	}
 };
 
-#endif
 #endif
